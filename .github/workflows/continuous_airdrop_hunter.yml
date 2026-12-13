@@ -1,0 +1,76 @@
+name: Continuous Airdrop Hunter
+
+on:
+  schedule:
+    # Every 6 hours: 00:00, 06:00, 12:00, 18:00 UTC.
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no transactions, no tracker write)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: continuous-airdrop-hunter
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Secrets are mapped through env only. They are never echoed, and the
+      # daemon never logs them.
+      - name: Run autonomous zero-capital hunter
+        env:
+          AIRDROP_PRIVATE_KEY: ${{ secrets.AIRDROP_PRIVATE_KEY }}
+          DEFAULT_TESTNET_RPC: ${{ secrets.DEFAULT_TESTNET_RPC }}
+          ALLOW_MAINNET_TX: "false"
+          BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
+          BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
+          TX_RECEIPT_TIMEOUT: "90"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          python scripts/autonomous_airdrop_daemon.py --once $ARGS
+
+      - name: Commit updated tracker
+        if: always()
+        run: |
+          git config user.name "exelyn-airdrop-bot"
+          git config user.email "exelyn-airdrop-bot@users.noreply.github.com"
+          git add -- AIRDROP_TRACKER.md 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No tracker changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(tracker): airdrop run $(date -u +'%Y-%m-%dT%H:%MZ') [skip ci]"
+          git push origin HEAD:main
+
+      - name: Upload daemon logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daemon-logs-${{ github.run_id }}
+          path: logs/
+          if-no-files-found: ignore
+          retention-days: 7

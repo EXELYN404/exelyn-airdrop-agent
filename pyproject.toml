@@ -25,3 +25,5 @@ ignore = ["BLE001", "UP017", "PLR0913", "PLR0917", "PLR0911", "PLR0912", "PLR091
 "tests/*" = ["PLR2004"]
 # ccxt is imported lazily so the server starts without Binance support.
 "mcp_servers/*" = ["PLC0415"]
+# fcntl and playwright are imported lazily for portability.
+"scripts/*" = ["PLC0415"]

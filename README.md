@@ -107,17 +107,90 @@ Every campaign produces a row in `reports/airdrop_proofs.md`:
 ```
 .
 ├── SKILL.md                          # full airdrop-hunter SOP
+├── AIRDROP_TRACKER.md                # append-only run log (auto-committed)
 ├── mcp_servers/live_airdrop_mcp.py   # MCP server (12 tools)
+├── config/airdrop_daemon.json        # daemon sources, faucets, tokens
+├── scripts/autonomous_airdrop_daemon.py
+├── scripts/run_forever_local.sh
+├── scripts/verify_setup.py           # live end-to-end verification
+├── scripts/mcp_smoke_test.py         # MCP protocol smoke test
+├── .github/workflows/continuous_airdrop_hunter.yml
 ├── .openhands/
 │   ├── config.toml                   # workspace + MCP wiring
 │   └── microagents/live_airdrop_hunter.md
-├── scripts/verify_setup.py           # live end-to-end verification
-├── scripts/mcp_smoke_test.py         # MCP protocol smoke test
-├── tests/test_live_airdrop_mcp.py    # 23 offline tests
+├── tests/                            # 40 offline tests
 ├── mcp_config.example.json
 ├── .env.example
 └── requirements.txt
 ```
+
+## Autonomous 24/7 operation
+
+The hunter no longer needs a chat prompt. `scripts/autonomous_airdrop_daemon.py`
+runs a full cycle and appends every result to `AIRDROP_TRACKER.md`.
+
+### What one cycle does
+
+1. **Wallet** — loads the key from `.env` or `AIRDROP_PRIVATE_KEY`, creates one
+   only when absent (never in CI), and runs an offline signing self-test.
+2. **Balances** — live native balances on Base Sepolia, Ethereum Sepolia and
+   Arbitrum Sepolia (configurable).
+3. **Discovery** — public RSS feeds filtered by campaign keywords, the curated
+   zero-cost list in `config/airdrop_daemon.json`, and optional Playwright
+   scraping. Every URL passes `screen_campaign`.
+4. **Faucets** — `api` adapter (JSON endpoint), `playwright` adapter (fills the
+   address and clicks), or a prefilled manual URL. Major public faucets use
+   captchas/accounts, so they are reported as `manual_required` instead of
+   faking a claim.
+5. **Daily check-in** — one real 0-value self-transfer per chain per day, using
+   free faucet gas. Without gas it logs `awaiting_faucet_funds` and never
+   broadcasts a doomed transaction.
+6. **Binance monitor** — listing, live USDT price, 24h change and on-chain
+   wallet balance. A listed token the wallet actually holds is flagged
+   `READY_TO_CASH_OUT`.
+7. **Report** — timestamped markdown section with tx hashes, faucet status,
+   campaigns and alerts.
+
+Safety is unchanged: `ALLOW_MAINNET_TX` stays `false`, and every write goes
+through the MCP server's testnet guard.
+
+### GitHub Actions (runs even when OpenHands is closed)
+
+`.github/workflows/continuous_airdrop_hunter.yml` runs every 6 hours
+(`0 */6 * * *`) plus manual `workflow_dispatch`, with `contents: write` so it
+can commit the tracker back to this private repo.
+
+Add the repository secret once:
+
+1. Open **Settings → Secrets and variables → Actions → New repository secret**.
+2. Name it `AIRDROP_PRIVATE_KEY`, paste the 0x key from your local `.env`, save.
+
+Optional secrets: `DEFAULT_TESTNET_RPC`, `BINANCE_API_KEY`, `BINANCE_API_SECRET`.
+Secrets are injected through `env:` only and are never echoed. If the key is
+missing, the job exits with a clear message instead of generating a throwaway
+wallet.
+
+### Local / VPS loop
+
+```bash
+RUN_INTERVAL_SECONDS=14400 ./scripts/run_forever_local.sh
+```
+
+Defaults to a 4-hour cadence with exponential backoff up to 12 hours on
+failures, a `flock` guard, and graceful `SIGINT`/`SIGTERM` handling. Logs go to
+`logs/daemon.log`; runtime state (check-in dedupe, seen campaigns) goes to
+`.state/` and is git-ignored.
+
+### Manual runs
+
+```bash
+python scripts/autonomous_airdrop_daemon.py --once
+python scripts/autonomous_airdrop_daemon.py --once --dry-run
+python scripts/autonomous_airdrop_daemon.py --loop --interval 14400
+```
+
+`--dry-run` skips transactions and the tracker write. `--playwright` forces
+browser discovery/claims (requires `playwright install chromium`).
 
 ## Operating the agent
 

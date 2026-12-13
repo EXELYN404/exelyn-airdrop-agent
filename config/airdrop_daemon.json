@@ -1,0 +1,145 @@
+{
+  "$comment": "Runtime configuration for scripts/autonomous_airdrop_daemon.py. Edit freely; the daemon deep-merges this over its built-in defaults.",
+  "balance_networks": [
+    "https://sepolia.base.org",
+    "https://ethereum-sepolia-rpc.publicnode.com",
+    "https://sepolia-rollup.arbitrum.io/rpc"
+  ],
+  "checkin": {
+    "enabled": true,
+    "networks": ["https://sepolia.base.org"],
+    "value_wei": 0,
+    "gas_limit": 21000,
+    "max_per_day": 1
+  },
+  "faucets": [
+    {
+      "name": "Alchemy Base Sepolia Faucet",
+      "chain_id": 84532,
+      "url": "https://www.alchemy.com/faucets/base-sepolia",
+      "mode": "manual",
+      "note": "Alchemy account + captcha required; URL is prefilled with the wallet address"
+    },
+    {
+      "name": "Google Cloud Web3 Sepolia Faucet",
+      "chain_id": 11155111,
+      "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+      "mode": "manual",
+      "note": "Google login required"
+    },
+    {
+      "name": "BNB Chain Testnet Faucet",
+      "chain_id": 97,
+      "url": "https://testnet.bnbchain.org/faucet-smart",
+      "mode": "manual",
+      "note": "Requires a small mainnet BNB balance — reject under the zero-capital rule"
+    },
+    {
+      "name": "Polygon Amoy Faucet",
+      "chain_id": 80002,
+      "url": "https://faucet.polygon.technology",
+      "mode": "manual",
+      "note": "Captcha + account required"
+    },
+    {
+      "name": "Avalanche Fuji Faucet",
+      "chain_id": 43113,
+      "url": "https://core.app/tools/testnet-faucet",
+      "mode": "manual",
+      "note": "Core wallet login required"
+    }
+  ],
+  "discovery": {
+    "rss_feeds": ["https://airdropalert.com/feed/"],
+    "keywords": [
+      "airdrop",
+      "testnet",
+      "faucet",
+      "waitlist",
+      "incentivized",
+      "incentivised",
+      "points",
+      "quest",
+      "galxe",
+      "zealy",
+      "layer3",
+      "free",
+      "claim"
+    ],
+    "max_items_per_feed": 60,
+    "max_reported": 25,
+    "curated_campaigns": [
+      {
+        "project": "Base Sepolia",
+        "type": "Faucet",
+        "url": "https://www.alchemy.com/faucets/base-sepolia",
+        "cost_model": "faucet"
+      },
+      {
+        "project": "Ethereum Sepolia",
+        "type": "Faucet",
+        "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
+        "cost_model": "faucet"
+      },
+      {
+        "project": "Galxe",
+        "type": "Zero-gas Quest Hub",
+        "url": "https://app.galxe.com/quests",
+        "cost_model": "quest"
+      },
+      {
+        "project": "Zealy",
+        "type": "Zero-gas Quest Hub",
+        "url": "https://zealy.io/explore",
+        "cost_model": "quest"
+      },
+      {
+        "project": "Layer3",
+        "type": "Zero-gas Quest Hub",
+        "url": "https://app.layer3.xyz/quests",
+        "cost_model": "quest"
+      },
+      {
+        "project": "Linea Sepolia",
+        "type": "Incentivized Testnet",
+        "url": "https://sepolia.lineascan.build",
+        "cost_model": "testnet"
+      }
+    ],
+    "playwright": {
+      "enabled": false,
+      "urls": [],
+      "timeout_ms": 30000
+    }
+  },
+  "tracked_tokens": [
+    {
+      "symbol": "ARB",
+      "project": "Arbitrum",
+      "chain_id": 42161,
+      "contract": "0x912CE59144191C1204E64559FE8253a0e49E6548",
+      "decimals": 18
+    },
+    {
+      "symbol": "OP",
+      "project": "Optimism",
+      "chain_id": 10,
+      "contract": "0x4200000000000000000000000000000000000042",
+      "decimals": 18
+    },
+    {
+      "symbol": "STRK",
+      "project": "Starknet",
+      "chain_id": 1,
+      "contract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
+      "decimals": 18
+    },
+    {
+      "symbol": "EIGEN",
+      "project": "EigenLayer",
+      "chain_id": 1,
+      "contract": "0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83",
+      "decimals": 18
+    }
+  ]
+}

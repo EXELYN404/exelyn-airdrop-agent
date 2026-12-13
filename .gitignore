@@ -29,6 +29,11 @@ credentials.json
 secrets.json
 *.secret
 
+# Daemon runtime state (tracker is committed, state is not)
+.state/
+.state/*.lock
+logs/
+
 # ---------------------------------------------------------------------------
 # Python
 # ---------------------------------------------------------------------------

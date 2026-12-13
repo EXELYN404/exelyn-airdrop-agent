@@ -141,3 +141,27 @@ list_supported_networks()
   -> record_airdrop_proof()
   -> report the proof table
 ```
+
+## 8. Autonomous mode (no chat prompt)
+
+`scripts/autonomous_airdrop_daemon.py` runs the loop above unattended and appends
+every result to `AIRDROP_TRACKER.md`:
+
+- **GitHub Actions** — every 6 hours (`0 */6 * * *`) and on manual dispatch.
+  Requires the `AIRDROP_PRIVATE_KEY` repository secret.
+- **Local/VPS** — `./scripts/run_forever_local.sh` (4-hour cadence, exponential
+  backoff, `flock` guard).
+
+Daemon rules:
+
+- Never create a throwaway wallet in CI. If the key secret is missing, stop with
+  a clear error instead of generating a key that will be lost.
+- Never broadcast a check-in when the wallet has zero gas; log
+  `awaiting_faucet_funds` and surface the prefilled faucet URL.
+- Report `READY_TO_CASH_OUT` only when the token is listed **and** the wallet
+  holds a positive balance.
+- Keep `ALLOW_MAINNET_TX=false`. Mainnet reads are fine; mainnet writes are not.
+
+Operational state lives in `.state/` (git-ignored). The tracker is committed so
+history survives across ephemeral CI runners.
+
