@@ -2,8 +2,10 @@ name: Continuous Airdrop Hunter
 
 on:
   schedule:
-    # Every 6 hours: 00:00, 06:00, 12:00, 18:00 UTC.
-    - cron: "0 */6 * * *"
+    # Near-continuous: every 10 minutes (GitHub minimum is 5).
+    # The tracker itself is written every 6 hours or immediately on a material
+    # change, so this does not spam the commit history.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,6 +22,8 @@ concurrency:
 
 jobs:
   hunt:
+    # Kill switch: set the repository variable HUNTER_ENABLED=false to pause.
+    if: vars.HUNTER_ENABLED != 'false'
     # GitHub-hosted runners on a private repo are billable. Set the repository
     # variable RUNNER_LABEL=self-hosted to use a free self-hosted runner instead.
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
@@ -53,6 +57,7 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="$ARGS --force-report"; fi
           python scripts/autonomous_airdrop_daemon.py --once $ARGS
 
       - name: Commit updated tracker

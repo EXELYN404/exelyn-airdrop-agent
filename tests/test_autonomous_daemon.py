@@ -140,6 +140,7 @@ def test_render_report_contains_sections_and_no_secret():
         "errors": [],
         "signing_ok": True,
         "max_reported": 20,
+        "fingerprint": "deadbeef",
     }
     report = daemon.render_report(run)
     assert "### Wallet & balances" in report
@@ -305,3 +306,47 @@ def test_claim_faucet_skips_capital_gated():
         {"name": "Alchemy", "url": "https://x", "enabled": False}, "0xabc", False
     )
     assert entry["status"] == "skipped_requires_capital"
+
+
+def _run_stub(price: float = 1.0) -> dict:
+    return {
+        "address": "0xabc",
+        "balances": [{"ok": True, "chain_id": 1, "native": {"raw": "100"}}],
+        "checkins": [{"chain_id": 1, "status": "confirmed", "tx_hash": "0x1"}],
+        "campaigns": [{"fingerprint": "aaa"}],
+        "tokens": [
+            {
+                "symbol": "ARB",
+                "listed": True,
+                "status": "LISTED_NO_BALANCE",
+                "price_usdt": price,
+            }
+        ],
+        "alerts": ["a"],
+        "signing_ok": True,
+    }
+
+
+def test_run_fingerprint_ignores_price():
+    assert daemon.run_fingerprint(_run_stub(1.0)) == daemon.run_fingerprint(_run_stub(99.0))
+
+
+def test_run_fingerprint_changes_on_balance():
+    a = _run_stub()
+    b = _run_stub()
+    b["balances"][0]["native"]["raw"] = "999"
+    assert daemon.run_fingerprint(a) != daemon.run_fingerprint(b)
+
+
+def test_last_report_meta():
+    text = "<!-- run:2026-12-13T04:32:08+00:00 -->\n<!-- fp:abcd1234 -->\n"
+    assert daemon.last_report_meta(text) == ("2026-12-13T04:32:08+00:00", "abcd1234")
+    assert daemon.last_report_meta("nothing") == (None, None)
+
+
+def test_should_write_report():
+    now = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+    assert daemon.should_write_report(None, None, "x", now, 360) is True
+    assert daemon.should_write_report("2026-12-13T11:50:00+00:00", "aaa", "bbb", now, 360) is True
+    assert daemon.should_write_report("2026-12-13T11:50:00+00:00", "aaa", "aaa", now, 360) is False
+    assert daemon.should_write_report("2026-12-13T05:00:00+00:00", "aaa", "aaa", now, 360) is True

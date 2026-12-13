@@ -1,5 +1,4 @@
 {
-  "$comment": "Runtime configuration for scripts/autonomous_airdrop_daemon.py. Edit freely; the daemon deep-merges this over its built-in defaults.",
   "balance_networks": [
     "https://sepolia.base.org",
     "https://ethereum-sepolia-rpc.publicnode.com",
@@ -125,6 +124,9 @@
       "urls": [],
       "timeout_ms": 30000
     }
+  },
+  "report": {
+    "min_interval_minutes": 360
   },
   "tracked_tokens": [
     {

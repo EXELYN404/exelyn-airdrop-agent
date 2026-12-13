@@ -612,7 +612,10 @@ def _ensure_tracker() -> str:
 def render_report(run: dict[str, Any]) -> str:
     lines: list[str] = []
     stamp = run["started_at"]
-    lines.append(f"\n---\n\n<!-- run:{stamp} -->\n## Run {stamp.replace('T', ' ')[:19]} UTC\n")
+    lines.append(
+        f"\n---\n\n<!-- run:{stamp} -->\n<!-- fp:{run['fingerprint']} -->\n"
+        f"## Run {stamp.replace('T', ' ')[:19]} UTC\n"
+    )
     lines.append(
         f"**Mode:** {run['mode']} · **Wallet:** `{run['address']}` · "
         f"**Mainnet writes:** {'ENABLED' if run['allow_mainnet'] else 'disabled'} · "
@@ -704,6 +707,53 @@ def render_report(run: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def run_fingerprint(run: dict[str, Any]) -> str:
+    """Stable hash of meaningful state. Prices are excluded on purpose."""
+    payload = {
+        "address": run["address"],
+        "balances": [
+            (item.get("chain_id"), item.get("native", {}).get("raw"))
+            for item in run["balances"]
+            if item.get("ok")
+        ],
+        "checkins": [
+            (item.get("chain_id"), item.get("status"), item.get("tx_hash"))
+            for item in run["checkins"]
+        ],
+        "campaigns": sorted(item["fingerprint"] for item in run["campaigns"]),
+        "tokens": [(item["symbol"], item["listed"], item["status"]) for item in run["tokens"]],
+        "alerts": sorted(run["alerts"]),
+        "signing": run["signing_ok"],
+    }
+    encoded = json.dumps(payload, sort_keys=True).encode("utf-8")
+    return hashlib.sha1(encoded).hexdigest()[:16]
+
+
+def last_report_meta(tracker_text: str) -> tuple[str | None, str | None]:
+    """Read the last report timestamp and fingerprint from the committed tracker."""
+    stamps = re.findall(r"<!-- run:([^ ]+) -->", tracker_text)
+    fingerprints = re.findall(r"<!-- fp:([0-9a-f]+) -->", tracker_text)
+    return (stamps[-1] if stamps else None, fingerprints[-1] if fingerprints else None)
+
+
+def should_write_report(
+    last_stamp: str | None,
+    last_fingerprint: str | None,
+    fingerprint: str,
+    now: datetime,
+    interval_minutes: int,
+) -> bool:
+    if not last_stamp or not last_fingerprint:
+        return True
+    if fingerprint != last_fingerprint:
+        return True
+    try:
+        last = datetime.fromisoformat(last_stamp)
+    except ValueError:
+        return True
+    return (now - last).total_seconds() >= interval_minutes * 60
+
+
 def append_tracker(section: str) -> None:
     _ensure_tracker()
     with TRACKER_PATH.open("a", encoding="utf-8") as handle:
@@ -715,7 +765,9 @@ def append_tracker(section: str) -> None:
 # ---------------------------------------------------------------------------
 
 
-def run_cycle(config: dict[str, Any], dry_run: bool, mode: str) -> dict[str, Any]:
+def run_cycle(
+    config: dict[str, Any], dry_run: bool, mode: str, force_report: bool = False
+) -> dict[str, Any]:
     started = utcnow()
     tracker_text = _ensure_tracker()
     state = read_state()
@@ -805,13 +857,24 @@ def run_cycle(config: dict[str, Any], dry_run: bool, mode: str) -> dict[str, Any
         "max_reported": config["discovery"].get("max_reported", 20),
     }
 
+    run["fingerprint"] = run_fingerprint(run)
+    interval = int(config.get("report", {}).get("min_interval_minutes", 360))
+    last_stamp, last_fingerprint = last_report_meta(tracker_text)
+    write_report = force_report or should_write_report(
+        last_stamp, last_fingerprint, run["fingerprint"], finished, interval
+    )
+
     section = render_report(run)
     if dry_run:
         log.info("dry run: tracker not written")
         print(section)
-    else:
+    elif write_report:
         append_tracker(section)
         log.info("tracker updated: %s", TRACKER_PATH)
+    else:
+        log.info(
+            "report throttled: no material change (heartbeat every %s min)", interval
+        )
 
     state["runs"] = int(state.get("runs", 0)) + 1
     state["last_run"] = run["started_at"]
@@ -840,6 +903,11 @@ def main() -> int:
     parser.add_argument("--interval", type=int, default=4 * 3600, help="loop interval seconds")
     parser.add_argument("--dry-run", action="store_true", help="no transactions, no tracker write")
     parser.add_argument("--playwright", action="store_true", help="force browser discovery/claims")
+    parser.add_argument(
+        "--force-report",
+        action="store_true",
+        help="write the tracker even when nothing changed",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -867,7 +935,7 @@ def main() -> int:
             failures = 0
             while True:
                 try:
-                    run_cycle(config, args.dry_run, mode)
+                    run_cycle(config, args.dry_run, mode, args.force_report)
                     failures = 0
                     sleep_for = max(60, args.interval)
                 except Exception as exc:
@@ -881,7 +949,7 @@ def main() -> int:
                     )
                 time.sleep(sleep_for)
         else:
-            run_cycle(config, args.dry_run, mode)
+            run_cycle(config, args.dry_run, mode, args.force_report)
     except Exception as exc:
         log.error("fatal: %s", exc)
         exit_code = 1

@@ -162,9 +162,17 @@ through the MCP server's testnet guard.
 
 ### GitHub Actions (runs even when OpenHands is closed)
 
-`.github/workflows/continuous_airdrop_hunter.yml` runs every 6 hours
-(`0 */6 * * *`) plus manual `workflow_dispatch`, with `contents: write` so it
-can commit the tracker back to this private repo.
+`.github/workflows/continuous_airdrop_hunter.yml` runs every **10 minutes**
+(`*/10 * * * *`) plus manual `workflow_dispatch`, with `contents: write` so it
+can commit the tracker back to this repo.
+
+To keep the history clean, the daemon only writes the tracker **every 6 hours**
+or **immediately on a material change** (new campaign, balance change, check-in,
+cash-out alert). Price ticks are ignored. A manual run always writes a report.
+
+**Kill switch:** set the repository variable `HUNTER_ENABLED=false`
+(Settings → Secrets and variables → Actions → Variables) or disable the
+workflow from the Actions tab. Delete the variable (or set `true`) to resume.
 
 Add the repository secret once:
 
