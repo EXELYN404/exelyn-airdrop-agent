@@ -279,6 +279,7 @@ def discover_curated(config: dict[str, Any]) -> list[dict[str, Any]]:
             {
                 "project": entry.get("project", ""),
                 "type": entry.get("type", entry.get("cost_model", "")),
+                "automation": entry.get("automation", "manual"),
                 "url": entry.get("url", ""),
                 "source": "curated",
                 "published": "",

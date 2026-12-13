@@ -8,7 +8,8 @@
     "enabled": true,
     "networks": [
       "https://sepolia.base.org",
-      "https://ethereum-sepolia-rpc.publicnode.com"
+      "https://ethereum-sepolia-rpc.publicnode.com",
+      "https://rpc.sepolia.linea.build"
     ],
     "value_wei": 0,
     "gas_limit": 21000,
