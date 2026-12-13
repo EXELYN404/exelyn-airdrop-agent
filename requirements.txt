@@ -1,0 +1,15 @@
+# Core MCP runtime
+mcp>=1.2.0
+
+# Live EVM execution
+web3>=7.0.0
+eth-account>=0.13.0
+
+# Binance (public market data + signed account endpoints)
+ccxt>=4.4.0
+
+# Configuration
+python-dotenv>=1.0.1
+
+# Browser automation for zero-gas quests / faucet claiming
+playwright>=1.48.0

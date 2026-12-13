@@ -1,0 +1,27 @@
+# OpenHands workspace configuration for exelyn-airdrop-agent.
+#
+# The authoritative MCP registration is .openhands/mcp_config.json (generated
+# from mcp_config.example.json by scripts/verify_setup.py so the absolute
+# project path is correct). The [mcp] block below mirrors it for tools that read
+# config.toml directly.
+
+[core]
+workspace_base = "/workspace/project"
+mcp_config = ".openhands/mcp_config.json"
+
+[mcp.servers.live-airdrop]
+transport = "stdio"
+command = "python3"
+args = ["/workspace/project/mcp_servers/live_airdrop_mcp.py"]
+env = { PYTHONUNBUFFERED = "1" }
+
+# Optional remote server: Binance Agentic MCP. Disable it if your deployment
+# does not allow outbound HTTP MCP connections.
+[mcp.servers.binance-agentic]
+transport = "http"
+url = "https://agent.binance.com/mcp/agentic"
+enabled = false
+
+[security]
+# The server itself enforces this; keep the workspace value aligned.
+allow_mainnet_tx = false

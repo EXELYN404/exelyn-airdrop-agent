@@ -1,0 +1,147 @@
+# exelyn-airdrop-agent
+
+Autonomous, **zero-capital ($0)** crypto airdrop hunter. It generates a real EVM
+wallet, funds itself only from free faucets, executes **real** transactions on
+incentivised testnets, completes zero-gas social quests, and tracks earned tokens
+on Binance — without ever spending the user's money.
+
+> **Private repo:** https://github.com/EXELYN404/exelyn-airdrop-agent
+>
+> **Airdrop wallet (public):** `0x84b879d9e6a3E590a2300Ee21f77407cc73F2599`
+
+## What it does
+
+| Capability | Tool |
+|---|---|
+| Create / reuse a real EVM wallet (key stays in `.env`, 0600) | `init_real_airdrop_wallet` |
+| Live native + ERC-20 balances on any registered chain | `get_live_balances`, `get_all_live_balances` |
+| Sign + broadcast real testnet transactions with faucet gas | `send_live_testnet_tx` |
+| Binance listing + live USDT price (no API key) | `check_binance_listing_and_price` |
+| Binance deposit address / spot balances (with keys) | `get_binance_deposit_address`, `get_binance_account_status` |
+| Zero-capital + phishing gate for every campaign URL | `screen_campaign` |
+| Verifiable proof ledger | `record_airdrop_proof`, `list_airdrop_proofs` |
+| Network / faucet discovery | `list_supported_networks` |
+
+## Accepted campaigns (and only these)
+
+1. **Incentivised testnets** — real testnet usage that pays mainnet tokens at TGE.
+2. **Free faucets** — Alchemy, Google Cloud Web3, project faucets, etc.
+3. **Zero-gas social quests** — Galxe, Zealy, Layer3, Intract.
+4. **Official waitlists** — project-run early-access forms.
+
+Automatically rejected: deposits, paid NFT mints, token purchases, any step that
+needs mainnet gas, and any request for a seed phrase.
+
+## Safety rails (enforced in code)
+
+- **Mainnet writes are default-deny.** `send_live_testnet_tx` refuses any chain id
+  that is not a registered testnet unless `ALLOW_MAINNET_TX=true` is set
+  explicitly. Unknown chain ids are denied too.
+- **The private key never leaves `.env`.** Tools return the public address only;
+  tests assert the key never appears in tool output.
+- **`.gitignore` blocks `.env`, `*.key`, `*.pem`, wallet backups and venvs.**
+  `scripts/verify_setup.py` fails if `.env` is tracked by git.
+- **Anti-phishing screening.** `screen_campaign` rejects paid cost models,
+  punycode/homograph domains, suspicious TLDs and lookalike domains of trusted
+  trackers, and flags unverified domains for manual review.
+
+## Quickstart
+
+```bash
+git clone https://github.com/EXELYN404/exelyn-airdrop-agent.git
+cd exelyn-airdrop-agent
+
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m playwright install chromium   # optional, for quest UIs
+
+cp .env.example .env
+chmod 600 .env
+python scripts/verify_setup.py          # generates the wallet, checks RPC + Binance
+python scripts/mcp_smoke_test.py        # real MCP JSON-RPC handshake over stdio
+python -m pytest tests/ -q              # offline unit tests
+```
+
+`verify_setup.py` prints the public `0x` address, confirms `.env` is git-ignored,
+tests Base Sepolia + Ethereum Sepolia RPCs, checks a live Binance price, and
+renders `.openhands/mcp_config.json`.
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `AIRDROP_PRIVATE_KEY` | Real EVM key. Empty on first run; generated and written back automatically. |
+| `DEFAULT_TESTNET_RPC` | Default chain (Base Sepolia). |
+| `ALLOW_MAINNET_TX` | `false` by default. `true` is the only way to enable mainnet writes. |
+| `BINANCE_API_KEY` / `BINANCE_API_SECRET` | Optional. Needed only for balances / deposit addresses. |
+
+MCP registration lives in `.openhands/mcp_config.json` (generated from
+`mcp_config.example.json`) and is mirrored in `.openhands/config.toml`:
+
+- `live-airdrop` — this repo's server over **stdio**.
+- `binance-agentic` — Binance's official remote MCP (`https://agent.binance.com/mcp/agentic`), optional/disabled by default.
+
+## Networks
+
+12 testnets are registered, including Base Sepolia, Ethereum Sepolia, Arbitrum
+Sepolia, Optimism Sepolia, Polygon Amoy, BNB Chain Testnet, Avalanche Fuji,
+Linea, Scroll, Mantle, Holesky and Hoodi. Each entry carries an explorer and
+faucet links, plus public RPC fallbacks.
+
+> `https://rpc.sepolia.org` started returning HTTP 404 in 2026. It is kept as a
+> legacy fallback; the primary Sepolia endpoint is now
+> `https://ethereum-sepolia-rpc.publicnode.com`.
+
+## Proof reporting
+
+Every campaign produces a row in `reports/airdrop_proofs.md`:
+
+```markdown
+| Project Name | Type | Public Wallet Address | On-Chain TX Hash / Quest Proof | Estimated TGE Reward | Status |
+|---|---|---|---|---|---|
+| Example L2 | Incentivized Testnet | 0xabc...123 | 0xdead...beef | ~$50-200 | completed |
+```
+
+## Repository layout
+
+```
+.
+├── SKILL.md                          # full airdrop-hunter SOP
+├── mcp_servers/live_airdrop_mcp.py   # MCP server (12 tools)
+├── .openhands/
+│   ├── config.toml                   # workspace + MCP wiring
+│   └── microagents/live_airdrop_hunter.md
+├── scripts/verify_setup.py           # live end-to-end verification
+├── scripts/mcp_smoke_test.py         # MCP protocol smoke test
+├── tests/test_live_airdrop_mcp.py    # 23 offline tests
+├── mcp_config.example.json
+├── .env.example
+└── requirements.txt
+```
+
+## Operating the agent
+
+Point an OpenHands agent at this workspace. The `live_airdrop_hunter` microagent
+triggers on `airdrop`, `faucet`, `testnet`, `claim`, `quest`, `binance`,
+`waitlist` and `cuan`, and enforces the SOP in `SKILL.md`.
+
+Typical run:
+
+```
+list_supported_networks() -> get_all_live_balances()
+  -> discover campaigns (Playwright on CryptoRank / DropsTab / Galxe / Zealy)
+  -> screen_campaign(...) for each
+  -> claim faucet gas -> send_live_testnet_tx(...) or complete the quest
+  -> record_airdrop_proof(...) -> report the proof table
+```
+
+## Disclaimer
+
+Airdrops are speculative and can be worth nothing. This project never guarantees
+a payout, never asks for deposits, and never handles real funds on your behalf.
+Keep the generated wallet's key offline once it holds value, and always verify
+campaign URLs yourself.
+
+## License
+
+MIT

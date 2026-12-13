@@ -1,0 +1,27 @@
+[project]
+name = "exelyn-airdrop-agent"
+version = "1.0.0"
+description = "Zero-capital autonomous Web3 airdrop hunter with live testnet execution and Binance MCP"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [".venv", "venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "PL", "RUF"]
+# BLE001: the tool layer intentionally converts any exception into a structured
+# error result instead of crashing the MCP server.
+# UP017: keep timezone.utc for Python 3.10 compatibility.
+ignore = ["BLE001", "UP017", "PLR0913", "PLR0917", "PLR0911", "PLR0912", "PLR0915", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]
+# ccxt is imported lazily so the server starts without Binance support.
+"mcp_servers/*" = ["PLC0415"]

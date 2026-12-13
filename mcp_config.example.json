@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "live-airdrop": {
+      "command": "python3",
+      "args": ["__PROJECT_ROOT__/mcp_servers/live_airdrop_mcp.py"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    },
+    "binance-agentic": {
+      "url": "https://agent.binance.com/mcp/agentic",
+      "transport": "http",
+      "headers": {}
+    }
+  }
+}
