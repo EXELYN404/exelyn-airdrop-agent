@@ -2,8 +2,9 @@
 
 Autonomous, **zero-capital ($0)** crypto airdrop hunter. It generates a real EVM
 wallet, funds itself only from free faucets, executes **real** transactions on
-incentivised testnets, completes zero-gas social quests, and tracks earned tokens
-on Binance — without ever spending the user's money.
+incentivised testnets, and tracks earned tokens on Binance — without ever
+spending the user's money. Social quests are supported manually; the daemon does
+not automate them.
 
 > **Public repo:** https://github.com/EXELYN404/exelyn-airdrop-agent
 >
@@ -26,7 +27,8 @@ on Binance — without ever spending the user's money.
 
 1. **Incentivised testnets** — real testnet usage that pays mainnet tokens at TGE.
 2. **Free faucets** — Alchemy, Google Cloud Web3, project faucets, etc.
-3. **Zero-gas social quests** — Galxe, Zealy, Layer3, Intract.
+3. **Zero-gas social quests** — Galxe, Zealy, Layer3, Intract. Manual only: the
+   daemon does not execute them.
 4. **Official waitlists** — project-run early-access forms.
 
 Automatically rejected: deposits, paid NFT mints, token purchases, any step that

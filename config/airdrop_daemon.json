@@ -61,9 +61,7 @@
     }
   ],
   "discovery": {
-    "rss_feeds": [
-      "https://airdropalert.com/feed/"
-    ],
+    "rss_feeds": [],
     "keywords": [
       "airdrop",
       "testnet",
@@ -94,27 +92,6 @@
         "type": "Faucet",
         "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
         "cost_model": "faucet",
-        "automation": "manual"
-      },
-      {
-        "project": "Galxe",
-        "type": "Zero-gas Quest Hub",
-        "url": "https://app.galxe.com/quests",
-        "cost_model": "quest",
-        "automation": "manual"
-      },
-      {
-        "project": "Zealy",
-        "type": "Zero-gas Quest Hub",
-        "url": "https://zealy.io/explore",
-        "cost_model": "quest",
-        "automation": "manual"
-      },
-      {
-        "project": "Layer3",
-        "type": "Zero-gas Quest Hub",
-        "url": "https://app.layer3.xyz/quests",
-        "cost_model": "quest",
         "automation": "manual"
       },
       {
