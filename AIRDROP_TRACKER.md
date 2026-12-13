@@ -185,3 +185,65 @@ Never contains private keys or API secrets — public addresses and tx hashes on
 
 **Signing self-test:** PASS · 
 **Errors:** 0
+
+---
+
+<!-- run:2026-12-13T04:35:13+00:00 -->
+## Run 2026-12-13 04:35:13 UTC
+
+**Mode:** github-actions · **Wallet:** `0x84b879d9e6a3E590a2300Ee21f77407cc73F2599` · **Mainnet writes:** disabled · **Duration:** 5s
+
+### Wallet & balances
+
+| Network | Chain ID | Native Balance | Status |
+|---|---|---|---|
+| Base Sepolia | 84532 | 0.000000 ETH | OK |
+| Ethereum Sepolia | 11155111 | 0.077500 ETH | OK |
+| Arbitrum Sepolia | 421614 | 0.000000 ETH | OK |
+
+### Daily on-chain check-in
+
+| Network | Status | TX Hash | Explorer |
+|---|---|---|---|
+| Base Sepolia | awaiting_faucet_funds | - | - |
+| Ethereum Sepolia | already_done_today | - | - |
+
+
+### Faucets
+
+| Faucet | Chain ID | Mode | Status | Claim URL |
+|---|---|---|---|---|
+| Alchemy Base Sepolia Faucet | 84532 | manual | skipped_requires_capital | https://www.alchemy.com/faucets/base-sepolia?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| pk910 PoW Faucet (no account) | 11155111 | manual | manual_required | https://sepolia-faucet.pk910.de/?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Google Cloud Web3 Sepolia Faucet | 11155111 | manual | manual_required | https://cloud.google.com/application/web3/faucet/ethereum/sepolia?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| BNB Chain Testnet Faucet | 97 | manual | skipped_requires_capital | https://testnet.bnbchain.org/faucet-smart?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Polygon Amoy Faucet | 80002 | manual | manual_required | https://faucet.polygon.technology?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Avalanche Fuji Faucet | 43113 | manual | manual_required | https://core.app/tools/testnet-faucet?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+
+### Discovered zero-cost campaigns
+
+| Project | Type | Allowed | New | Source | Link |
+|---|---|---|---|---|---|
+| Base Sepolia | Faucet | yes | no | curated | https://www.alchemy.com/faucets/base-sepolia |
+| Ethereum Sepolia | Faucet | yes | no | curated | https://cloud.google.com/application/web3/faucet/ethereum/sepolia |
+| Galxe | Zero-gas Quest Hub | yes | no | curated | https://app.galxe.com/quests |
+| Zealy | Zero-gas Quest Hub | yes | no | curated | https://zealy.io/explore |
+| Layer3 | Zero-gas Quest Hub | yes | no | curated | https://app.layer3.xyz/quests |
+| Linea Sepolia | Incentivized Testnet | yes | no | curated | https://sepolia.lineascan.build |
+| Zcash NU8 Hits Testnet and ZEC Drops 10%: Why I’m Not Trading It Yet | testnet | yes | yes | https://airdropalert.com/feed/ | https://airdropalert.com/blogs/zcash-nu8/ |
+
+### Binance listing & TGE monitor
+
+| Token | Project | Listed | Price (USDT) | 24h % | Wallet Balance | Status |
+|---|---|---|---|---|---|---|
+| ARB | Arbitrum | yes | 0.099 | -1.98 | 0.000000 | LISTED_NO_BALANCE |
+| OP | Optimism | yes | 0.0608 | -1.46 | 0.000000 | LISTED_NO_BALANCE |
+| STRK | Starknet | yes | 0.03661 | -8.20 | 0.000000 | LISTED_NO_BALANCE |
+| EIGEN | EigenLayer | yes | 0.0654 | -1.06 | 0.000000 | LISTED_NO_BALANCE |
+
+### Alerts
+
+- WALLET UNFUNDED on Base Sepolia — claim a faucet: https://www.alchemy.com/faucets/base-sepolia
+
+**Signing self-test:** PASS · 
+**Errors:** 0
