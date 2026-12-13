@@ -20,7 +20,9 @@ concurrency:
 
 jobs:
   hunt:
-    runs-on: ubuntu-latest
+    # GitHub-hosted runners on a private repo are billable. Set the repository
+    # variable RUNNER_LABEL=self-hosted to use a free self-hosted runner instead.
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 20
 
     steps:

@@ -170,6 +170,22 @@ Secrets are injected through `env:` only and are never echoed. If the key is
 missing, the job exits with a clear message instead of generating a throwaway
 wallet.
 
+> **Billing note.** GitHub-hosted runners on a **private** repo consume billable
+> minutes. If the account has a failed payment or a zero spending limit, the job
+> is rejected before the first step with:
+> *"The job was not started because recent account payments have failed or your
+> spending limit needs to be increased."*
+>
+> Fixes, in order of preference:
+> 1. **Billing:** Settings → Billing and plans → update the payment method or
+>    raise the spending limit.
+> 2. **Self-hosted runner (free for private repos):** register any always-on
+>    machine under Settings → Actions → Runners, then add the repository
+>    variable `RUNNER_LABEL=self-hosted`. The workflow reads it through
+>    `runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}`.
+> 3. **No Actions at all:** run `scripts/run_forever_local.sh` on any always-on
+>    machine (an Oracle Cloud Always Free VM is enough).
+
 ### Local / VPS loop
 
 ```bash
