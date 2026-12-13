@@ -7,7 +7,9 @@
   ],
   "checkin": {
     "enabled": true,
-    "networks": ["https://sepolia.base.org"],
+    "networks": [
+      "https://sepolia.base.org"
+    ],
     "value_wei": 0,
     "gas_limit": 21000,
     "max_per_day": 1
@@ -21,6 +23,13 @@
       "note": "Alchemy account + captcha required; URL is prefilled with the wallet address"
     },
     {
+      "name": "pk910 PoW Faucet (no account)",
+      "chain_id": 11155111,
+      "url": "https://sepolia-faucet.pk910.de/",
+      "mode": "manual",
+      "note": "Zero signup: browser proof-of-work for a few minutes, then test ETH is sent. No card, no deposit."
+    },
+    {
       "name": "Google Cloud Web3 Sepolia Faucet",
       "chain_id": 11155111,
       "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
@@ -32,7 +41,7 @@
       "chain_id": 97,
       "url": "https://testnet.bnbchain.org/faucet-smart",
       "mode": "manual",
-      "note": "Requires a small mainnet BNB balance — reject under the zero-capital rule"
+      "note": "Requires a small mainnet BNB balance \u2014 reject under the zero-capital rule"
     },
     {
       "name": "Polygon Amoy Faucet",
@@ -50,7 +59,9 @@
     }
   ],
   "discovery": {
-    "rss_feeds": ["https://airdropalert.com/feed/"],
+    "rss_feeds": [
+      "https://airdropalert.com/feed/"
+    ],
     "keywords": [
       "airdrop",
       "testnet",

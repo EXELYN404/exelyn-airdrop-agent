@@ -5,7 +5,7 @@ wallet, funds itself only from free faucets, executes **real** transactions on
 incentivised testnets, completes zero-gas social quests, and tracks earned tokens
 on Binance — without ever spending the user's money.
 
-> **Private repo:** https://github.com/EXELYN404/exelyn-airdrop-agent
+> **Public repo:** https://github.com/EXELYN404/exelyn-airdrop-agent
 >
 > **Airdrop wallet (public):** `0x84b879d9e6a3E590a2300Ee21f77407cc73F2599`
 
@@ -31,6 +31,12 @@ on Binance — without ever spending the user's money.
 
 Automatically rejected: deposits, paid NFT mints, token purchases, any step that
 needs mainnet gas, and any request for a seed phrase.
+
+**Faucet gas is free.** Testnet ETH has no market value and cannot be bought;
+faucets hand it out for $0 — a free login/captcha, or a few minutes of browser
+proof-of-work on the pk910 faucet. No card, no deposit and no mainnet balance is
+ever required. A faucet that demands mainnet funds (for example the BNB testnet
+faucet) is rejected by the zero-capital rule.
 
 ## Safety rails (enforced in code)
 
