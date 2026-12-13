@@ -8,7 +8,8 @@
   "checkin": {
     "enabled": true,
     "networks": [
-      "https://sepolia.base.org"
+      "https://sepolia.base.org",
+      "https://ethereum-sepolia-rpc.publicnode.com"
     ],
     "value_wei": 0,
     "gas_limit": 21000,
