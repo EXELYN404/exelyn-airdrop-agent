@@ -7,9 +7,7 @@
   "checkin": {
     "enabled": true,
     "networks": [
-      "https://sepolia.base.org",
-      "https://ethereum-sepolia-rpc.publicnode.com",
-      "https://rpc.sepolia.linea.build"
+      "https://ethereum-sepolia-rpc.publicnode.com"
     ],
     "value_wei": 0,
     "gas_limit": 21000,
@@ -82,25 +80,11 @@
     "max_reported": 25,
     "curated_campaigns": [
       {
-        "project": "Base Sepolia",
-        "type": "Faucet",
-        "url": "https://www.alchemy.com/faucets/base-sepolia",
-        "cost_model": "faucet",
-        "automation": "manual"
-      },
-      {
         "project": "Ethereum Sepolia",
         "type": "Faucet",
         "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
         "cost_model": "faucet",
         "automation": "manual"
-      },
-      {
-        "project": "Linea Sepolia",
-        "type": "Incentivized Testnet",
-        "url": "https://sepolia.lineascan.build",
-        "cost_model": "testnet",
-        "automation": "automatic"
       }
     ],
     "playwright": {
