@@ -21,7 +21,8 @@
       "chain_id": 84532,
       "url": "https://www.alchemy.com/faucets/base-sepolia",
       "mode": "manual",
-      "note": "Alchemy account + captcha required; URL is prefilled with the wallet address"
+      "note": "Requires 0.001 ETH on Ethereum mainnet (real money) \u2014 violates zero-capital, disabled",
+      "enabled": false
     },
     {
       "name": "pk910 PoW Faucet (no account)",
@@ -42,7 +43,8 @@
       "chain_id": 97,
       "url": "https://testnet.bnbchain.org/faucet-smart",
       "mode": "manual",
-      "note": "Requires a small mainnet BNB balance \u2014 reject under the zero-capital rule"
+      "note": "Requires mainnet BNB \u2014 violates zero-capital, disabled",
+      "enabled": false
     },
     {
       "name": "Polygon Amoy Faucet",

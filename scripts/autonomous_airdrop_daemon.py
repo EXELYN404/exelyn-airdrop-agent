@@ -462,6 +462,10 @@ def claim_faucet(faucet: dict[str, Any], address: str, dry_run: bool) -> dict[st
         "note": faucet.get("note", ""),
     }
 
+    if faucet.get("enabled", True) is False:
+        entry["status"] = "skipped_requires_capital"
+        return entry
+
     if dry_run or mode == "manual":
         entry["status"] = "manual_required"
         return entry

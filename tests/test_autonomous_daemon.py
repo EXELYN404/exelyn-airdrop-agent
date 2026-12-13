@@ -298,3 +298,10 @@ def test_utcnow_and_day_key_are_utc():
 def test_paths_are_inside_repo():
     assert daemon.TRACKER_PATH.parent == Path(daemon.PROJECT_ROOT)
     assert daemon.CONFIG_PATH.name == "airdrop_daemon.json"
+
+
+def test_claim_faucet_skips_capital_gated():
+    entry = daemon.claim_faucet(
+        {"name": "Alchemy", "url": "https://x", "enabled": False}, "0xabc", False
+    )
+    assert entry["status"] == "skipped_requires_capital"
