@@ -120,7 +120,7 @@ Every campaign produces a row in `reports/airdrop_proofs.md`:
 ├── scripts/run_forever_local.sh
 ├── scripts/verify_setup.py           # live end-to-end verification
 ├── scripts/mcp_smoke_test.py         # MCP protocol smoke test
-├── .github/workflows/continuous_airdrop_hunter.yml
+├── .github/workflows/airdrop_hunter.yml
 ├── .openhands/
 │   ├── config.toml                   # workspace + MCP wiring
 │   └── microagents/live_airdrop_hunter.md
@@ -162,7 +162,7 @@ through the MCP server's testnet guard.
 
 ### GitHub Actions (runs even when OpenHands is closed)
 
-`.github/workflows/continuous_airdrop_hunter.yml` runs every **5 minutes**
+`.github/workflows/airdrop_hunter.yml` runs every **5 minutes**
 (`*/5 * * * *`, GitHub's minimum) plus manual `workflow_dispatch`, with `contents: write` so it
 can commit the tracker back to this repo.
 
