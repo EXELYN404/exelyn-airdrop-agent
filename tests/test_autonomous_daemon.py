@@ -354,8 +354,12 @@ def test_should_write_report():
 
 def test_discover_rss_skips_blog_articles(monkeypatch):
     rss = b"""<?xml version="1.0"?><rss><channel>
-      <item><title>Galxe quest live</title><link>https://app.galxe.com/quest/1</link><description>quest airdrop</description></item>
-      <item><title>Who sells after airdrop</title><link>https://airdropalert.com/blogs/post/</link><description>airdrop</description></item>
+      <item><title>Galxe quest live</title>
+        <link>https://app.galxe.com/quest/1</link>
+        <description>quest airdrop</description></item>
+      <item><title>Who sells after airdrop</title>
+        <link>https://airdropalert.com/blogs/post/</link>
+        <description>airdrop</description></item>
     </channel></rss>"""
     monkeypatch.setattr(daemon, "http_get", lambda url: rss)
     monkeypatch.setattr(
