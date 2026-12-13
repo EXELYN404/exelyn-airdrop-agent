@@ -86,37 +86,43 @@
         "project": "Base Sepolia",
         "type": "Faucet",
         "url": "https://www.alchemy.com/faucets/base-sepolia",
-        "cost_model": "faucet"
+        "cost_model": "faucet",
+        "automation": "manual"
       },
       {
         "project": "Ethereum Sepolia",
         "type": "Faucet",
         "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
-        "cost_model": "faucet"
+        "cost_model": "faucet",
+        "automation": "manual"
       },
       {
         "project": "Galxe",
         "type": "Zero-gas Quest Hub",
         "url": "https://app.galxe.com/quests",
-        "cost_model": "quest"
+        "cost_model": "quest",
+        "automation": "manual"
       },
       {
         "project": "Zealy",
         "type": "Zero-gas Quest Hub",
         "url": "https://zealy.io/explore",
-        "cost_model": "quest"
+        "cost_model": "quest",
+        "automation": "manual"
       },
       {
         "project": "Layer3",
         "type": "Zero-gas Quest Hub",
         "url": "https://app.layer3.xyz/quests",
-        "cost_model": "quest"
+        "cost_model": "quest",
+        "automation": "manual"
       },
       {
         "project": "Linea Sepolia",
         "type": "Incentivized Testnet",
         "url": "https://sepolia.lineascan.build",
-        "cost_model": "testnet"
+        "cost_model": "testnet",
+        "automation": "automatic"
       }
     ],
     "playwright": {

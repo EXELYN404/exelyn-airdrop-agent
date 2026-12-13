@@ -254,6 +254,7 @@ def discover_rss(config: dict[str, Any], state: dict[str, Any]) -> list[dict[str
                 {
                     "project": item["title"][:90],
                     "type": cost,
+                    "automation": "research",
                     "url": item["link"],
                     "source": feed,
                     "published": item["published"],
@@ -669,17 +670,18 @@ def render_report(run: dict[str, Any]) -> str:
     lines.append("")
 
     lines.append("### Discovered zero-cost campaigns\n")
-    lines.append("| Project | Type | Allowed | New | Source | Link |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| Project | Type | Mode | Allowed | New | Source | Link |")
+    lines.append("|---|---|---|---|---|---|---|")
     for item in run["campaigns"][: int(run["max_reported"])]:
         allowed = "yes" if item["screening"].get("allowed") else "no"
         lines.append(
-            f"| {md_cell(item['project'][:70])} | {md_cell(item['type'])} | {allowed} | "
+            f"| {md_cell(item['project'][:70])} | {md_cell(item['type'])} | "
+            f"{item.get('automation', 'manual')} | {allowed} | "
             f"{'yes' if item['is_new'] else 'no'} | {md_cell(item['source'][:40])} | "
             f"{md_cell(item['url'])} |"
         )
     if not run["campaigns"]:
-        lines.append("| - | - | - | - | no new items | - |")
+        lines.append("| - | - | - | - | - | no new items | - |")
     lines.append("")
 
     lines.append("### Binance listing & TGE monitor\n")
