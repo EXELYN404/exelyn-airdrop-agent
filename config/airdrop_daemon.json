@@ -123,7 +123,14 @@
       "enabled": false,
       "urls": [],
       "timeout_ms": 30000
-    }
+    },
+    "exclude_url_patterns": [
+      "/blogs/",
+      "/blog/",
+      "/news/",
+      "/article/",
+      "/insights/"
+    ]
   },
   "report": {
     "min_interval_minutes": 360

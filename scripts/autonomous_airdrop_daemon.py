@@ -231,6 +231,7 @@ def campaign_cost_model(title: str, summary: str) -> str:
 def discover_rss(config: dict[str, Any], state: dict[str, Any]) -> list[dict[str, Any]]:
     discovery = config["discovery"]
     keywords = discovery["keywords"]
+    excludes = [pattern.lower() for pattern in discovery.get("exclude_url_patterns", [])]
     seen = set(state.get("seen_campaigns", []))
     found: list[dict[str, Any]] = []
 
@@ -241,6 +242,8 @@ def discover_rss(config: dict[str, Any], state: dict[str, Any]) -> list[dict[str
             log.warning("feed failed %s: %s", feed, exc)
             continue
         for item in items[: int(discovery.get("max_items_per_feed", 40))]:
+            if any(pattern in item["link"].lower() for pattern in excludes):
+                continue
             hits = match_keywords(f"{item['title']} {item['summary']}", keywords)
             if not hits:
                 continue

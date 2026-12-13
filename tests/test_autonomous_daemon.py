@@ -350,3 +350,26 @@ def test_should_write_report():
     assert daemon.should_write_report("2026-12-13T11:50:00+00:00", "aaa", "bbb", now, 360) is True
     assert daemon.should_write_report("2026-12-13T11:50:00+00:00", "aaa", "aaa", now, 360) is False
     assert daemon.should_write_report("2026-12-13T05:00:00+00:00", "aaa", "aaa", now, 360) is True
+
+
+def test_discover_rss_skips_blog_articles(monkeypatch):
+    rss = b"""<?xml version="1.0"?><rss><channel>
+      <item><title>Galxe quest live</title><link>https://app.galxe.com/quest/1</link><description>quest airdrop</description></item>
+      <item><title>Who sells after airdrop</title><link>https://airdropalert.com/blogs/post/</link><description>airdrop</description></item>
+    </channel></rss>"""
+    monkeypatch.setattr(daemon, "http_get", lambda url: rss)
+    monkeypatch.setattr(
+        daemon.mcp, "screen_campaign", lambda *a, **k: {"allowed": True, "reason": "ok"}
+    )
+    config = {
+        "discovery": {
+            "keywords": ["airdrop", "quest"],
+            "rss_feeds": ["https://feed"],
+            "max_items_per_feed": 10,
+            "exclude_url_patterns": ["/blogs/"],
+            "curated_campaigns": [],
+        }
+    }
+    found = daemon.discover_rss(config, {})
+    assert len(found) == 1
+    assert "galxe" in found[0]["url"]
