@@ -2,10 +2,10 @@ name: Continuous Airdrop Hunter
 
 on:
   schedule:
-    # Near-continuous: every 10 minutes (GitHub minimum is 5).
+    # Continuous: every 5 minutes (GitHub's minimum interval).
     # The tracker itself is written every 6 hours or immediately on a material
     # change, so this does not spam the commit history.
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:

@@ -162,8 +162,8 @@ through the MCP server's testnet guard.
 
 ### GitHub Actions (runs even when OpenHands is closed)
 
-`.github/workflows/continuous_airdrop_hunter.yml` runs every **10 minutes**
-(`*/10 * * * *`) plus manual `workflow_dispatch`, with `contents: write` so it
+`.github/workflows/continuous_airdrop_hunter.yml` runs every **5 minutes**
+(`*/5 * * * *`, GitHub's minimum) plus manual `workflow_dispatch`, with `contents: write` so it
 can commit the tracker back to this repo.
 
 To keep the history clean, the daemon only writes the tracker **every 6 hours**
