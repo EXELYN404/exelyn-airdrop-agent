@@ -224,6 +224,17 @@ list_supported_networks() -> get_all_live_balances()
   -> record_airdrop_proof(...) -> report the proof table
 ```
 
+## Public repository notice
+
+This repository is public. It contains **no private keys, API secrets or
+mnemonics** — `.env` is git-ignored and was never committed (verified across the
+full git history). The wallet address in `AIRDROP_TRACKER.md` is public on-chain
+data, and the wallet holds **no mainnet funds**: the agent only signs testnet
+transactions.
+
+If you fork this project, never commit your `.env`, and treat any wallet whose
+address appears in a public tracker as a phishing target.
+
 ## Disclaimer
 
 Airdrops are speculative and can be worth nothing. This project never guarantees
