@@ -6,6 +6,9 @@ on:
     # The tracker itself is written every 6 hours or immediately on a material
     # change, so this does not spam the commit history.
     - cron: "*/5 * * * *"
+    # Backup trigger: GitHub has been dropping most 5-minute runs on this
+    # repository, so an hourly run guarantees at least one hunt per hour.
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
