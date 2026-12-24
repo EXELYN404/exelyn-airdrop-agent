@@ -129086,3 +129086,60 @@ Never contains private keys or API secrets — public addresses and tx hashes on
 
 **Signing self-test:** PASS · 
 **Errors:** 0
+
+---
+
+<!-- run:2026-12-24T00:00:54+00:00 -->
+<!-- fp:a69f45a50c8e1b14 -->
+## Run 2026-12-24 00:00:54 UTC
+
+**Mode:** github-actions · **Wallet:** `0x84b879d9e6a3E590a2300Ee21f77407cc73F2599` · **Mainnet writes:** disabled · **Duration:** 13s
+
+### Wallet & balances
+
+| Network | Chain ID | Native Balance | Status |
+|---|---|---|---|
+| Base Sepolia | 84532 | 0.000000 ETH | OK |
+| Ethereum Sepolia | 11155111 | 0.077500 ETH | OK |
+| Arbitrum Sepolia | 421614 | 0.000000 ETH | OK |
+
+### Daily on-chain check-in
+
+| Network | Status | TX Hash | Explorer |
+|---|---|---|---|
+| Ethereum Sepolia | confirmed | 0x679f599d8077e22cf5f350df6258066d3fc665572f6515e38fb87f5257f36c92 | https://sepolia.etherscan.io/tx/0x679f599d8077e22cf5f350df6258066d3fc665572f6515e38fb87f5257f36c92 |
+
+<!-- checkin:11155111:2026-12-24 -->
+
+### Faucets
+
+| Faucet | Chain ID | Mode | Status | Claim URL |
+|---|---|---|---|---|
+| Alchemy Base Sepolia Faucet | 84532 | manual | skipped_requires_capital | https://www.alchemy.com/faucets/base-sepolia?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| pk910 PoW Faucet (no account) | 11155111 | manual | manual_required | https://sepolia-faucet.pk910.de/?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Google Cloud Web3 Sepolia Faucet | 11155111 | manual | manual_required | https://cloud.google.com/application/web3/faucet/ethereum/sepolia?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| BNB Chain Testnet Faucet | 97 | manual | skipped_requires_capital | https://testnet.bnbchain.org/faucet-smart?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Polygon Amoy Faucet | 80002 | manual | manual_required | https://faucet.polygon.technology?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+| Avalanche Fuji Faucet | 43113 | manual | manual_required | https://core.app/tools/testnet-faucet?address=0x84b879d9e6a3E590a2300Ee21f77407cc73F2599 |
+
+### Discovered zero-cost campaigns
+
+| Project | Type | Mode | Allowed | New | Source | Link |
+|---|---|---|---|---|---|---|
+| Ethereum Sepolia | Faucet | manual | yes | no | curated | https://cloud.google.com/application/web3/faucet/ethereum/sepolia |
+
+### Binance listing & TGE monitor
+
+| Token | Project | Listed | Price (USDT) | 24h % | Wallet Balance | Status |
+|---|---|---|---|---|---|---|
+| ARB | Arbitrum | yes | 0.1075 | -0.65 | 0.000000 | LISTED_NO_BALANCE |
+| OP | Optimism | yes | 0.065 | 0.62 | 0.000000 | LISTED_NO_BALANCE |
+| STRK | Starknet | yes | 0.05507 | -3.20 | 0.000000 | LISTED_NO_BALANCE |
+| EIGEN | EigenLayer | yes | 0.0739 | 1.23 | 0.000000 | LISTED_NO_BALANCE |
+
+### Alerts
+
+- none
+
+**Signing self-test:** PASS · 
+**Errors:** 0
